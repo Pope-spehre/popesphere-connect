@@ -1,3 +1,5 @@
+- Keep PopeSphere client-first: feed, engagement, drafts, profiles, and offline queue persist through the local repository so Cloud can replace it later without reshaping the UI.
+- Register the generated app-shell service worker only in published production; previews and development always unregister it to prevent stale builds.
 <!-- LOVABLE:BEGIN -->
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
