@@ -152,7 +152,14 @@ function PopeSphere() {
   const saveEdit = (id: number, text: string, tag: string) => { setPosts((items) => items.map((post) => post.id === id ? { ...post, text, tag } : post)); setEditingPost(null); showToast("Post updated"); };
   const deletePost = (id: number) => { setPosts((items) => items.filter((post) => post.id !== id)); setPostMenu(null); showToast("Post removed"); };
   const addComment = (id: number, text: string) => { if (!text.trim()) return; setComments((items) => ({ ...items, [id]: [...(items[id] ?? []), { id: Date.now(), name: "Jessica Nwosu", image: creatorImage, text: text.trim(), time: "now" }] })); setPosts((items) => items.map((post) => post.id === id ? { ...post, comments: post.comments + 1 } : post)); showToast("Comment added"); };
-  const sendMessage = (conversationId: string, text: string, sticker?: string) => { if (!text.trim() && !sticker) return; const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }); setConversations((items) => items.map((conversation) => conversation.id === conversationId ? { ...conversation, unread: 0, messages: [...conversation.messages, { id: Date.now(), from: "me", text: text.trim(), sticker, time }] } : conversation)); if (text.trim()) { window.setTimeout(() => setConversations((items) => items.map((conversation) => conversation.id === conversationId ? { ...conversation, messages: [...conversation.messages, { id: Date.now() + 1, from: "them", text: "I love that. Let’s make it happen 🙌", time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit") }] } : conversation)), 900); } };
+  const sendMessage = (conversationId: string, text: string, sticker?: string) => {
+    if (!text.trim() && !sticker) return;
+    const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    setConversations((items) => items.map((conversation) => conversation.id === conversationId ? { ...conversation, unread: 0, messages: [...conversation.messages, { id: Date.now(), from: "me", text: text.trim(), sticker, time }] } : conversation));
+    if (text.trim()) {
+      window.setTimeout(() => setConversations((items) => items.map((conversation) => conversation.id === conversationId ? { ...conversation, messages: [...conversation.messages, { id: Date.now() + 1, from: "them", text: "I love that. Let’s make it happen 🙌", time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) }] } : conversation)), 900);
+    }
+  };
   const dismissInstall = () => { window.localStorage.setItem("popesphere-install-dismissed", String(Date.now())); setInstallPrompt(null); };
 
   return <main className={`app-stage${darkMode ? " dark" : ""}`}>
