@@ -7,11 +7,12 @@ import {
   Check,
   CheckCheck,
   ChevronLeft,
+  CircleUserRound,
   Compass,
   Edit3,
   FlipHorizontal,
   Heart,
-  Home,
+  House,
   Image as ImageIcon,
   MessageCircle,
   MessageSquare,
@@ -28,9 +29,9 @@ import {
   SmilePlus,
   Sparkles,
   Sticker,
+  Telescope,
   Trash2,
   UserPlus,
-  UserRound,
   Users,
   Video,
   Volume2,
@@ -171,11 +172,11 @@ function PopeSphere() {
       {tab === "messages" && <MessagesScreen conversations={conversations} activeChat={activeChat} setActiveChat={setActiveChat} sendMessage={sendMessage} />}
       {tab === "profile" && <ProfileScreen posts={posts} followed={followed} setFollowed={setFollowed} openSettings={() => setSettingsOpen(true)} openEdit={() => setProfileEdit(true)} />}
       <nav className="bottom-nav" aria-label="Main navigation">
-        <NavItem label="Home" active={tab === "home"} onClick={() => setTab("home")} icon={<Home />} />
-        <NavItem label="Explore" active={tab === "explore"} onClick={() => setTab("explore")} icon={<Compass />} />
-        <Button variant="create" aria-label="Create post" onClick={() => setComposer(true)}><Plus size={27} /></Button>
-        <NavItem label="Messages" active={tab === "messages"} onClick={() => setTab("messages")} icon={<MessageSquare />} badge />
-        <NavItem label="Profile" active={tab === "profile"} onClick={() => setTab("profile")} icon={<UserRound />} />
+        <NavItem label="Home" active={tab === "home"} onClick={() => setTab("home")} icon={<House />} />
+        <NavItem label="Explore" active={tab === "explore"} onClick={() => setTab("explore")} icon={<Telescope />} />
+        <Button variant="create" aria-label="Create post" onClick={() => setComposer(true)}><Plus size={24} /></Button>
+        <NavItem label="Messages" active={tab === "messages"} onClick={() => setTab("messages")} icon={<Send />} badge />
+        <NavItem label="Profile" active={tab === "profile"} onClick={() => setTab("profile")} icon={<CircleUserRound />} />
       </nav>
     </section>
     {story && <StoryModal story={story} onClose={() => setStory(null)} />}
