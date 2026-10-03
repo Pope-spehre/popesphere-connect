@@ -1,0 +1,5 @@
+- [x] Create the live Supabase social schema with RLS and realtime.
+- [ ] Replace seeded feed, stories, comments, follows, and DMs with live Supabase reads/writes.
+- [ ] Add real email/password sign-in and first-profile setup.
+- [ ] Add private media storage foundation for posts, stories, and messages.
+- [ ] Verify the signed-out and signed-in flows in the preview.
