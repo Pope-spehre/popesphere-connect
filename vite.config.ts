@@ -6,10 +6,12 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 import { VitePWA } from "vite-plugin-pwa";
+import { apiContractPlugin } from "./scripts/api-contract";
 
 export default defineConfig({
   vite: {
     plugins: [
+      apiContractPlugin(),
       VitePWA({
         registerType: "autoUpdate",
         injectRegister: null,

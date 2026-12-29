@@ -10,33 +10,231 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ApiPublicAccountRouteImport } from './routes/api/public/account'
+import { Route as ApiPublicBlocksRouteImport } from './routes/api/public/blocks'
+import { Route as ApiPublicCommentsRouteImport } from './routes/api/public/comments'
+import { Route as ApiPublicConversationsRouteImport } from './routes/api/public/conversations'
+import { Route as ApiPublicFeedRouteImport } from './routes/api/public/feed'
+import { Route as ApiPublicFollowsRouteImport } from './routes/api/public/follows'
+import { Route as ApiPublicLikesRouteImport } from './routes/api/public/likes'
+import { Route as ApiPublicMediaRouteImport } from './routes/api/public/media'
+import { Route as ApiPublicMessagesRouteImport } from './routes/api/public/messages'
+import { Route as ApiPublicProfilesRouteImport } from './routes/api/public/profiles'
+import { Route as ApiPublicReportsRouteImport } from './routes/api/public/reports'
+import { Route as ApiPublicStoriesRouteImport } from './routes/api/public/stories'
+import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
+import { Route as ApiPublicPostsPostIdRouteImport } from './routes/api/public/posts.$postId'
+import { Route as ApiPublicStoriesStoryIdRouteImport } from './routes/api/public/stories.$storyId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicAccountRoute = ApiPublicAccountRouteImport.update({
+  id: '/api/public/account',
+  path: '/api/public/account',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicBlocksRoute = ApiPublicBlocksRouteImport.update({
+  id: '/api/public/blocks',
+  path: '/api/public/blocks',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicCommentsRoute = ApiPublicCommentsRouteImport.update({
+  id: '/api/public/comments',
+  path: '/api/public/comments',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicConversationsRoute = ApiPublicConversationsRouteImport.update({
+  id: '/api/public/conversations',
+  path: '/api/public/conversations',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicFeedRoute = ApiPublicFeedRouteImport.update({
+  id: '/api/public/feed',
+  path: '/api/public/feed',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicFollowsRoute = ApiPublicFollowsRouteImport.update({
+  id: '/api/public/follows',
+  path: '/api/public/follows',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicLikesRoute = ApiPublicLikesRouteImport.update({
+  id: '/api/public/likes',
+  path: '/api/public/likes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicMediaRoute = ApiPublicMediaRouteImport.update({
+  id: '/api/public/media',
+  path: '/api/public/media',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicMessagesRoute = ApiPublicMessagesRouteImport.update({
+  id: '/api/public/messages',
+  path: '/api/public/messages',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicProfilesRoute = ApiPublicProfilesRouteImport.update({
+  id: '/api/public/profiles',
+  path: '/api/public/profiles',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicReportsRoute = ApiPublicReportsRouteImport.update({
+  id: '/api/public/reports',
+  path: '/api/public/reports',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicStoriesRoute = ApiPublicStoriesRouteImport.update({
+  id: '/api/public/stories',
+  path: '/api/public/stories',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
+  id: '/api/public/version',
+  path: '/api/public/version',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicPostsPostIdRoute = ApiPublicPostsPostIdRouteImport.update({
+  id: '/api/public/posts/$postId',
+  path: '/api/public/posts/$postId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicStoriesStoryIdRoute = ApiPublicStoriesStoryIdRouteImport.update({
+  id: '/$storyId',
+  path: '/$storyId',
+  getParentRoute: () => ApiPublicStoriesRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/api/public/account': typeof ApiPublicAccountRoute
+  '/api/public/blocks': typeof ApiPublicBlocksRoute
+  '/api/public/comments': typeof ApiPublicCommentsRoute
+  '/api/public/conversations': typeof ApiPublicConversationsRoute
+  '/api/public/feed': typeof ApiPublicFeedRoute
+  '/api/public/follows': typeof ApiPublicFollowsRoute
+  '/api/public/likes': typeof ApiPublicLikesRoute
+  '/api/public/media': typeof ApiPublicMediaRoute
+  '/api/public/messages': typeof ApiPublicMessagesRoute
+  '/api/public/profiles': typeof ApiPublicProfilesRoute
+  '/api/public/reports': typeof ApiPublicReportsRoute
+  '/api/public/stories': typeof ApiPublicStoriesRouteWithChildren
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/posts/$postId': typeof ApiPublicPostsPostIdRoute
+  '/api/public/stories/$storyId': typeof ApiPublicStoriesStoryIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/api/public/account': typeof ApiPublicAccountRoute
+  '/api/public/blocks': typeof ApiPublicBlocksRoute
+  '/api/public/comments': typeof ApiPublicCommentsRoute
+  '/api/public/conversations': typeof ApiPublicConversationsRoute
+  '/api/public/feed': typeof ApiPublicFeedRoute
+  '/api/public/follows': typeof ApiPublicFollowsRoute
+  '/api/public/likes': typeof ApiPublicLikesRoute
+  '/api/public/media': typeof ApiPublicMediaRoute
+  '/api/public/messages': typeof ApiPublicMessagesRoute
+  '/api/public/profiles': typeof ApiPublicProfilesRoute
+  '/api/public/reports': typeof ApiPublicReportsRoute
+  '/api/public/stories': typeof ApiPublicStoriesRouteWithChildren
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/posts/$postId': typeof ApiPublicPostsPostIdRoute
+  '/api/public/stories/$storyId': typeof ApiPublicStoriesStoryIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/api/public/account': typeof ApiPublicAccountRoute
+  '/api/public/blocks': typeof ApiPublicBlocksRoute
+  '/api/public/comments': typeof ApiPublicCommentsRoute
+  '/api/public/conversations': typeof ApiPublicConversationsRoute
+  '/api/public/feed': typeof ApiPublicFeedRoute
+  '/api/public/follows': typeof ApiPublicFollowsRoute
+  '/api/public/likes': typeof ApiPublicLikesRoute
+  '/api/public/media': typeof ApiPublicMediaRoute
+  '/api/public/messages': typeof ApiPublicMessagesRoute
+  '/api/public/profiles': typeof ApiPublicProfilesRoute
+  '/api/public/reports': typeof ApiPublicReportsRoute
+  '/api/public/stories': typeof ApiPublicStoriesRouteWithChildren
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/posts/$postId': typeof ApiPublicPostsPostIdRoute
+  '/api/public/stories/$storyId': typeof ApiPublicStoriesStoryIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/api/public/account'
+    | '/api/public/blocks'
+    | '/api/public/comments'
+    | '/api/public/conversations'
+    | '/api/public/feed'
+    | '/api/public/follows'
+    | '/api/public/likes'
+    | '/api/public/media'
+    | '/api/public/messages'
+    | '/api/public/profiles'
+    | '/api/public/reports'
+    | '/api/public/stories'
+    | '/api/public/version'
+    | '/api/public/posts/$postId'
+    | '/api/public/stories/$storyId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/api/public/account'
+    | '/api/public/blocks'
+    | '/api/public/comments'
+    | '/api/public/conversations'
+    | '/api/public/feed'
+    | '/api/public/follows'
+    | '/api/public/likes'
+    | '/api/public/media'
+    | '/api/public/messages'
+    | '/api/public/profiles'
+    | '/api/public/reports'
+    | '/api/public/stories'
+    | '/api/public/version'
+    | '/api/public/posts/$postId'
+    | '/api/public/stories/$storyId'
+  id:
+    | '__root__'
+    | '/'
+    | '/api/public/account'
+    | '/api/public/blocks'
+    | '/api/public/comments'
+    | '/api/public/conversations'
+    | '/api/public/feed'
+    | '/api/public/follows'
+    | '/api/public/likes'
+    | '/api/public/media'
+    | '/api/public/messages'
+    | '/api/public/profiles'
+    | '/api/public/reports'
+    | '/api/public/stories'
+    | '/api/public/version'
+    | '/api/public/posts/$postId'
+    | '/api/public/stories/$storyId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ApiPublicAccountRoute: typeof ApiPublicAccountRoute
+  ApiPublicBlocksRoute: typeof ApiPublicBlocksRoute
+  ApiPublicCommentsRoute: typeof ApiPublicCommentsRoute
+  ApiPublicConversationsRoute: typeof ApiPublicConversationsRoute
+  ApiPublicFeedRoute: typeof ApiPublicFeedRoute
+  ApiPublicFollowsRoute: typeof ApiPublicFollowsRoute
+  ApiPublicLikesRoute: typeof ApiPublicLikesRoute
+  ApiPublicMediaRoute: typeof ApiPublicMediaRoute
+  ApiPublicMessagesRoute: typeof ApiPublicMessagesRoute
+  ApiPublicProfilesRoute: typeof ApiPublicProfilesRoute
+  ApiPublicReportsRoute: typeof ApiPublicReportsRoute
+  ApiPublicStoriesRoute: typeof ApiPublicStoriesRouteWithChildren
+  ApiPublicVersionRoute: typeof ApiPublicVersionRoute
+  ApiPublicPostsPostIdRoute: typeof ApiPublicPostsPostIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +246,141 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/account': {
+      id: '/api/public/account'
+      path: '/api/public/account'
+      fullPath: '/api/public/account'
+      preLoaderRoute: typeof ApiPublicAccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/blocks': {
+      id: '/api/public/blocks'
+      path: '/api/public/blocks'
+      fullPath: '/api/public/blocks'
+      preLoaderRoute: typeof ApiPublicBlocksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/comments': {
+      id: '/api/public/comments'
+      path: '/api/public/comments'
+      fullPath: '/api/public/comments'
+      preLoaderRoute: typeof ApiPublicCommentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/conversations': {
+      id: '/api/public/conversations'
+      path: '/api/public/conversations'
+      fullPath: '/api/public/conversations'
+      preLoaderRoute: typeof ApiPublicConversationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/feed': {
+      id: '/api/public/feed'
+      path: '/api/public/feed'
+      fullPath: '/api/public/feed'
+      preLoaderRoute: typeof ApiPublicFeedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/follows': {
+      id: '/api/public/follows'
+      path: '/api/public/follows'
+      fullPath: '/api/public/follows'
+      preLoaderRoute: typeof ApiPublicFollowsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/likes': {
+      id: '/api/public/likes'
+      path: '/api/public/likes'
+      fullPath: '/api/public/likes'
+      preLoaderRoute: typeof ApiPublicLikesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/media': {
+      id: '/api/public/media'
+      path: '/api/public/media'
+      fullPath: '/api/public/media'
+      preLoaderRoute: typeof ApiPublicMediaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/messages': {
+      id: '/api/public/messages'
+      path: '/api/public/messages'
+      fullPath: '/api/public/messages'
+      preLoaderRoute: typeof ApiPublicMessagesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/profiles': {
+      id: '/api/public/profiles'
+      path: '/api/public/profiles'
+      fullPath: '/api/public/profiles'
+      preLoaderRoute: typeof ApiPublicProfilesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/reports': {
+      id: '/api/public/reports'
+      path: '/api/public/reports'
+      fullPath: '/api/public/reports'
+      preLoaderRoute: typeof ApiPublicReportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/stories': {
+      id: '/api/public/stories'
+      path: '/api/public/stories'
+      fullPath: '/api/public/stories'
+      preLoaderRoute: typeof ApiPublicStoriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/version': {
+      id: '/api/public/version'
+      path: '/api/public/version'
+      fullPath: '/api/public/version'
+      preLoaderRoute: typeof ApiPublicVersionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/posts/$postId': {
+      id: '/api/public/posts/$postId'
+      path: '/api/public/posts/$postId'
+      fullPath: '/api/public/posts/$postId'
+      preLoaderRoute: typeof ApiPublicPostsPostIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/stories/$storyId': {
+      id: '/api/public/stories/$storyId'
+      path: '/$storyId'
+      fullPath: '/api/public/stories/$storyId'
+      preLoaderRoute: typeof ApiPublicStoriesStoryIdRouteImport
+      parentRoute: typeof ApiPublicStoriesRoute
+    }
   }
 }
 
+interface ApiPublicStoriesRouteChildren {
+  ApiPublicStoriesStoryIdRoute: typeof ApiPublicStoriesStoryIdRoute
+}
+
+const ApiPublicStoriesRouteChildren: ApiPublicStoriesRouteChildren = {
+  ApiPublicStoriesStoryIdRoute: ApiPublicStoriesStoryIdRoute,
+}
+
+const ApiPublicStoriesRouteWithChildren =
+  ApiPublicStoriesRoute._addFileChildren(ApiPublicStoriesRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ApiPublicAccountRoute: ApiPublicAccountRoute,
+  ApiPublicBlocksRoute: ApiPublicBlocksRoute,
+  ApiPublicCommentsRoute: ApiPublicCommentsRoute,
+  ApiPublicConversationsRoute: ApiPublicConversationsRoute,
+  ApiPublicFeedRoute: ApiPublicFeedRoute,
+  ApiPublicFollowsRoute: ApiPublicFollowsRoute,
+  ApiPublicLikesRoute: ApiPublicLikesRoute,
+  ApiPublicMediaRoute: ApiPublicMediaRoute,
+  ApiPublicMessagesRoute: ApiPublicMessagesRoute,
+  ApiPublicProfilesRoute: ApiPublicProfilesRoute,
+  ApiPublicReportsRoute: ApiPublicReportsRoute,
+  ApiPublicStoriesRoute: ApiPublicStoriesRouteWithChildren,
+  ApiPublicVersionRoute: ApiPublicVersionRoute,
+  ApiPublicPostsPostIdRoute: ApiPublicPostsPostIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
