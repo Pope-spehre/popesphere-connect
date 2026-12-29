@@ -15,7 +15,7 @@ export const Route = createFileRoute("/api/public/stories/$storyId")({
         handler: async ({ input, userId, supabase }) => {
           const { error } = await supabase.from("story_views").upsert({ story_id: input.storyId, viewer_id: userId }, { onConflict: "story_id,viewer_id", ignoreDuplicates: true });
           if (error) throw error;
-          return { viewed: true };
+          return { viewed: true as const };
         },
       }),
       apiDelete({
@@ -31,7 +31,7 @@ export const Route = createFileRoute("/api/public/stories/$storyId")({
           const { error: deleteStoryError } = await supabase.from("stories").delete().eq("id", input.storyId).eq("author_id", userId);
           if (deleteStoryError) throw deleteStoryError;
           if (story.media_url?.startsWith(`${userId}/`)) await supabase.storage.from("media").remove([story.media_url]);
-          return { deleted: true };
+          return { deleted: true as const };
         },
       }),
     ),

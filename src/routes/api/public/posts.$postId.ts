@@ -52,7 +52,7 @@ export const Route = createFileRoute("/api/public/posts/$postId")({
           const { error: deletePostError } = await supabase.from("posts").delete().eq("id", input.postId).eq("author_id", userId);
           if (deletePostError) throw deletePostError;
           if (row.media_url?.startsWith(`${userId}/`)) await supabase.storage.from("media").remove([row.media_url]);
-          return { deleted: true };
+          return { deleted: true as const };
         },
       }),
     ),

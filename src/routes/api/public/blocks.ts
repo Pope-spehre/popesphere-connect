@@ -15,7 +15,7 @@ export const Route = createFileRoute("/api/public/blocks")({
         handler: async ({ input, userId, supabase }) => {
           const { error } = await supabase.from("user_blocks").upsert({ blocker_id: userId, blocked_id: input.profileId }, { onConflict: "blocker_id,blocked_id", ignoreDuplicates: true });
           if (error) throw error;
-          return { blocked: true };
+          return { blocked: true as const };
         },
       }),
       apiDelete({
@@ -25,7 +25,7 @@ export const Route = createFileRoute("/api/public/blocks")({
         handler: async ({ input, userId, supabase }) => {
           const { error } = await supabase.from("user_blocks").delete().eq("blocker_id", userId).eq("blocked_id", input.profileId);
           if (error) throw error;
-          return { blocked: false };
+          return { blocked: false as const };
         },
       }),
     ),

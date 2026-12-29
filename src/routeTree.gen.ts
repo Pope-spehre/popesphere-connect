@@ -21,6 +21,7 @@ import { Route as ApiPublicMediaRouteImport } from './routes/api/public/media'
 import { Route as ApiPublicMessagesRouteImport } from './routes/api/public/messages'
 import { Route as ApiPublicProfilesRouteImport } from './routes/api/public/profiles'
 import { Route as ApiPublicReportsRouteImport } from './routes/api/public/reports'
+import { Route as ApiPublicSavesRouteImport } from './routes/api/public/saves'
 import { Route as ApiPublicStoriesRouteImport } from './routes/api/public/stories'
 import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
 import { Route as ApiPublicPostsPostIdRouteImport } from './routes/api/public/posts.$postId'
@@ -86,6 +87,11 @@ const ApiPublicReportsRoute = ApiPublicReportsRouteImport.update({
   path: '/api/public/reports',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicSavesRoute = ApiPublicSavesRouteImport.update({
+  id: '/api/public/saves',
+  path: '/api/public/saves',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicStoriesRoute = ApiPublicStoriesRouteImport.update({
   id: '/api/public/stories',
   path: '/api/public/stories',
@@ -120,6 +126,7 @@ export interface FileRoutesByFullPath {
   '/api/public/messages': typeof ApiPublicMessagesRoute
   '/api/public/profiles': typeof ApiPublicProfilesRoute
   '/api/public/reports': typeof ApiPublicReportsRoute
+  '/api/public/saves': typeof ApiPublicSavesRoute
   '/api/public/stories': typeof ApiPublicStoriesRouteWithChildren
   '/api/public/version': typeof ApiPublicVersionRoute
   '/api/public/posts/$postId': typeof ApiPublicPostsPostIdRoute
@@ -138,6 +145,7 @@ export interface FileRoutesByTo {
   '/api/public/messages': typeof ApiPublicMessagesRoute
   '/api/public/profiles': typeof ApiPublicProfilesRoute
   '/api/public/reports': typeof ApiPublicReportsRoute
+  '/api/public/saves': typeof ApiPublicSavesRoute
   '/api/public/stories': typeof ApiPublicStoriesRouteWithChildren
   '/api/public/version': typeof ApiPublicVersionRoute
   '/api/public/posts/$postId': typeof ApiPublicPostsPostIdRoute
@@ -157,6 +165,7 @@ export interface FileRoutesById {
   '/api/public/messages': typeof ApiPublicMessagesRoute
   '/api/public/profiles': typeof ApiPublicProfilesRoute
   '/api/public/reports': typeof ApiPublicReportsRoute
+  '/api/public/saves': typeof ApiPublicSavesRoute
   '/api/public/stories': typeof ApiPublicStoriesRouteWithChildren
   '/api/public/version': typeof ApiPublicVersionRoute
   '/api/public/posts/$postId': typeof ApiPublicPostsPostIdRoute
@@ -177,6 +186,7 @@ export interface FileRouteTypes {
     | '/api/public/messages'
     | '/api/public/profiles'
     | '/api/public/reports'
+    | '/api/public/saves'
     | '/api/public/stories'
     | '/api/public/version'
     | '/api/public/posts/$postId'
@@ -195,6 +205,7 @@ export interface FileRouteTypes {
     | '/api/public/messages'
     | '/api/public/profiles'
     | '/api/public/reports'
+    | '/api/public/saves'
     | '/api/public/stories'
     | '/api/public/version'
     | '/api/public/posts/$postId'
@@ -213,6 +224,7 @@ export interface FileRouteTypes {
     | '/api/public/messages'
     | '/api/public/profiles'
     | '/api/public/reports'
+    | '/api/public/saves'
     | '/api/public/stories'
     | '/api/public/version'
     | '/api/public/posts/$postId'
@@ -232,6 +244,7 @@ export interface RootRouteChildren {
   ApiPublicMessagesRoute: typeof ApiPublicMessagesRoute
   ApiPublicProfilesRoute: typeof ApiPublicProfilesRoute
   ApiPublicReportsRoute: typeof ApiPublicReportsRoute
+  ApiPublicSavesRoute: typeof ApiPublicSavesRoute
   ApiPublicStoriesRoute: typeof ApiPublicStoriesRouteWithChildren
   ApiPublicVersionRoute: typeof ApiPublicVersionRoute
   ApiPublicPostsPostIdRoute: typeof ApiPublicPostsPostIdRoute
@@ -323,6 +336,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicReportsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/saves': {
+      id: '/api/public/saves'
+      path: '/api/public/saves'
+      fullPath: '/api/public/saves'
+      preLoaderRoute: typeof ApiPublicSavesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/stories': {
       id: '/api/public/stories'
       path: '/api/public/stories'
@@ -378,6 +398,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicMessagesRoute: ApiPublicMessagesRoute,
   ApiPublicProfilesRoute: ApiPublicProfilesRoute,
   ApiPublicReportsRoute: ApiPublicReportsRoute,
+  ApiPublicSavesRoute: ApiPublicSavesRoute,
   ApiPublicStoriesRoute: ApiPublicStoriesRouteWithChildren,
   ApiPublicVersionRoute: ApiPublicVersionRoute,
   ApiPublicPostsPostIdRoute: ApiPublicPostsPostIdRoute,

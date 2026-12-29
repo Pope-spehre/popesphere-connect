@@ -47,7 +47,7 @@ export const Route = createFileRoute("/api/public/reports")({
             details: input.details ?? "",
           });
           if (error) throw error;
-          return { submitted: true };
+          return { submitted: true as const };
         },
       }),
     ),

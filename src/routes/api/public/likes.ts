@@ -15,7 +15,7 @@ export const Route = createFileRoute("/api/public/likes")({
         handler: async ({ input, userId, supabase }) => {
           const { error } = await supabase.from("post_likes").upsert({ post_id: input.postId, user_id: userId }, { onConflict: "post_id,user_id", ignoreDuplicates: true });
           if (error) throw error;
-          return { liked: true };
+          return { liked: true as const };
         },
       }),
       apiDelete({
@@ -25,7 +25,7 @@ export const Route = createFileRoute("/api/public/likes")({
         handler: async ({ input, userId, supabase }) => {
           const { error } = await supabase.from("post_likes").delete().eq("post_id", input.postId).eq("user_id", userId);
           if (error) throw error;
-          return { liked: false };
+          return { liked: false as const };
         },
       }),
     ),

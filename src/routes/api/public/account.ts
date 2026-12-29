@@ -26,6 +26,16 @@ export const Route = createFileRoute("/api/public/account")({
             supabaseAdmin.from("messages").delete().eq("sender_id", userId),
           ];
           for (const result of await Promise.all(operations)) if (result.error) throw result.error;
+          const mediaPaths: string[] = [];
+          for (const folder of ["posts", "stories", "messages", "avatars"]) {
+            const { data: files, error } = await supabaseAdmin.storage.from("media").list(`${userId}/${folder}`, { limit: 1000 });
+            if (error) throw error;
+            mediaPaths.push(...(files ?? []).filter((file) => file.id !== null).map((file) => `${userId}/${folder}/${file.name}`));
+          }
+          if (mediaPaths.length) {
+            const { error } = await supabaseAdmin.storage.from("media").remove(mediaPaths);
+            if (error) throw error;
+          }
           if (conversationIds.length) {
             const { error } = await supabaseAdmin.from("conversation_members").delete().eq("user_id", userId);
             if (error) throw error;
@@ -34,7 +44,7 @@ export const Route = createFileRoute("/api/public/account")({
           if (profileError) throw profileError;
           const { error: authError } = await supabaseAdmin.auth.admin.deleteUser(userId);
           if (authError) throw authError;
-          return { deleted: true };
+          return { deleted: true as const };
         },
       }),
     ),

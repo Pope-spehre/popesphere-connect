@@ -15,7 +15,7 @@ export const Route = createFileRoute("/api/public/follows")({
         handler: async ({ input, userId, supabase }) => {
           const { error } = await supabase.from("follows").upsert({ follower_id: userId, following_id: input.profileId }, { onConflict: "follower_id,following_id", ignoreDuplicates: true });
           if (error) throw error;
-          return { following: true };
+          return { following: true as const };
         },
       }),
       apiDelete({
@@ -25,7 +25,7 @@ export const Route = createFileRoute("/api/public/follows")({
         handler: async ({ input, userId, supabase }) => {
           const { error } = await supabase.from("follows").delete().eq("follower_id", userId).eq("following_id", input.profileId);
           if (error) throw error;
-          return { following: false };
+          return { following: false as const };
         },
       }),
     ),

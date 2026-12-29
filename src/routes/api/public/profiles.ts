@@ -63,16 +63,26 @@ export const Route = createFileRoute("/api/public/profiles")({
         output: ProfileSummarySchema,
         handler: async ({ input, userId, supabase }) => {
           if (input.avatarPath && !input.avatarPath.startsWith(`${userId}/`)) throw apiError(403, "Not allowed");
-          const patch = {
-            display_name: input.displayName,
-            username: input.username,
-            bio: input.bio,
-            website: input.website ?? null,
-            avatar_url: input.avatarPath ?? null,
-          };
-          const { data, error } = await supabase.from("profiles").update(patch).eq("id", userId).select("*").maybeSingle();
+          const { data: existing, error: existingError } = await supabase.from("profiles").select("id").eq("id", userId).maybeSingle();
+          if (existingError) throw existingError;
+          const dataResult = existing
+            ? await supabase.from("profiles").update({
+                display_name: input.displayName,
+                username: input.username,
+                bio: input.bio,
+                ...(input.website !== undefined ? { website: input.website } : {}),
+                ...(input.avatarPath !== undefined ? { avatar_url: input.avatarPath } : {}),
+              }).eq("id", userId).select("*").single()
+            : await supabase.from("profiles").insert({
+                id: userId,
+                display_name: input.displayName,
+                username: input.username,
+                bio: input.bio,
+                website: input.website ?? null,
+                avatar_url: input.avatarPath ?? null,
+              }).select("*").single();
+          const { data, error } = dataResult;
           if (error) throw error;
-          if (!data) throw apiError(404, "Profile not found");
           return toProfile(supabase, data, userId);
         },
       }),
