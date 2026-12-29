@@ -20,6 +20,7 @@ export type Database = {
           joined_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           conversation_id: string
           joined_at?: string
@@ -38,6 +39,7 @@ export type Database = {
           created_by: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by: string
@@ -56,6 +58,7 @@ export type Database = {
           follower_id: string
           following_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           follower_id: string
@@ -77,6 +80,7 @@ export type Database = {
           media_url: string | null
           sender_id: string
         }
+        ComputedFields: never
         Insert: {
           content?: string
           conversation_id: string
@@ -104,6 +108,7 @@ export type Database = {
           post_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           author_id: string
           content: string
@@ -128,6 +133,7 @@ export type Database = {
           post_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           post_id: string
@@ -150,6 +156,7 @@ export type Database = {
           media_url: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           author_id: string
           category_tag?: string
@@ -182,6 +189,7 @@ export type Database = {
           username: string
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           bio?: string
@@ -215,6 +223,7 @@ export type Database = {
           id: string
           media_url: string | null
         }
+        ComputedFields: never
         Insert: {
           author_id: string
           caption?: string
@@ -239,6 +248,7 @@ export type Database = {
           viewed_at: string
           viewer_id: string
         }
+        ComputedFields: never
         Insert: {
           story_id: string
           viewed_at?: string
