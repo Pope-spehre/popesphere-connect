@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod/v4";
 
-import { apiDelete, apiError, apiHandlers, apiPatch } from "@/lib/api-route";
+import { apiDelete, apiError, apiHandlers, apiGet, apiPatch } from "@/lib/api-route";
 import { PostSchema } from "@/lib/api-schemas/social";
-import { profileMapFor, signedMediaUrl, toProfile } from "@/lib/social.server";
+import { blockedUserIds, profileMapFor, signedMediaUrl, toProfile } from "@/lib/social.server";
 
 const PostId = z.object({ postId: z.uuid() });
 const EditInput = PostId.extend({ content: z.string().trim().min(1).max(280), category: z.string().trim().min(1).max(40) });
@@ -11,6 +11,30 @@ const EditInput = PostId.extend({ content: z.string().trim().min(1).max(280), ca
 export const Route = createFileRoute("/api/public/posts/$postId")({
   server: {
     handlers: apiHandlers(
+      apiGet({
+        name: "getPost",
+        public: true,
+        input: PostId,
+        output: PostSchema,
+        handler: async ({ input, userId, supabase }) => {
+          const blocked = await blockedUserIds(supabase, userId);
+          const { data: row, error } = await supabase.from("posts").select("*").eq("id", input.postId).maybeSingle();
+          if (error) throw error;
+          if (!row || blocked.includes(row.author_id)) throw apiError(404, "Post not found");
+          const profiles = await profileMapFor(supabase, [row.author_id]);
+          const author = profiles.get(row.author_id);
+          if (!author) throw apiError(404, "Profile not found");
+          const [{ count: likeCount, error: likeError }, { count: commentCount, error: commentError }, { data: liked, error: likedError }] = await Promise.all([
+            supabase.from("post_likes").select("post_id", { count: "exact", head: true }).eq("post_id", row.id),
+            supabase.from("post_comments").select("post_id", { count: "exact", head: true }).eq("post_id", row.id),
+            userId ? supabase.from("post_likes").select("post_id").eq("post_id", row.id).eq("user_id", userId).maybeSingle() : Promise.resolve({ data: null, error: null }),
+          ]);
+          if (likeError) throw likeError;
+          if (commentError) throw commentError;
+          if (likedError) throw likedError;
+          return { id: row.id, authorId: row.author_id, author: await toProfile(supabase, author, userId), content: row.content, category: row.category_tag, mediaUrl: await signedMediaUrl(supabase, row.media_url, userId !== null), createdAt: row.created_at, likeCount: likeCount ?? 0, commentCount: commentCount ?? 0, isLiked: Boolean(liked) };
+        },
+      }),
       apiPatch({
         name: "editPost",
         input: EditInput,

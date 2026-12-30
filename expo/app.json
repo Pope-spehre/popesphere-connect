@@ -1,12 +1,12 @@
 {
   "expo": {
-    "name": "PopeSphere Connect",
-    "slug": "p957f5143d88b465a9a066a045af223fd",
+    "name": "PopeSphere",
+    "slug": "popesphere",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
+    "icon": "./assets/popesphere-icon.png",
     "userInterfaceStyle": "automatic",
-    "scheme": "p957f5143d88b465a9a066a045af223fd",
+    "scheme": "popesphere",
     "platforms": [
       "ios",
       "android",
@@ -15,7 +15,7 @@
     "ios": {
       "supportsTablet": false,
       "requireFullScreen": true,
-      "bundleIdentifier": "app.popesphereconnect.g873hh"
+      "bundleIdentifier": "com.popetechnologies.popesphere"
     },
     "web": {
       "bundler": "metro",
@@ -28,12 +28,20 @@
       "expo-status-bar",
       "expo-web-browser",
       "expo-image",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "PopeSphere uses your selected photos when you add an image to a post, story, message, or profile.",
+          "cameraPermission": false,
+          "microphonePermission": false
+        }
+      ],
       "expo-font",
       "expo-secure-store",
       "expo-sharing"
     ],
     "android": {
-      "package": "app.popesphereconnect.g873hh"
+      "package": "com.popetechnologies.popesphere"
     }
   }
 }
