@@ -200,11 +200,11 @@ export function FloatingTabBar({
                 },
               ]}
             >
-              <SymbolView
-                name={{ web: action.web } as never}
-                tintColor={colors.primary}
-                size={26}
-              />
+                <SymbolView
+                  name={{ web: action.web } as never}
+                  tintColor={colors.primary}
+                  size={26}
+                />
             </Pressable>
           ) : null}
         </View>
