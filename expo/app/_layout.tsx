@@ -9,6 +9,7 @@ import { useLayoutEffect } from "react";
 import { Platform } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
+import { LovableApiGate } from "../components/lovable-api-gate";
 import { LovablePreviewErrorReporter } from "../components/lovable-preview-error-reporter";
 import { isEmbeddedWeb, LovablePreviewSafeArea } from "../components/lovable-preview-safe-area";
 import { LovablePreviewTextSelection } from "../components/lovable-preview-text-selection";
@@ -19,6 +20,7 @@ import { ExpandHost } from "../components/ui/ExpandCard";
 import { ReduceMotionSync, useEntranceReady } from "../lib/motion";
 import { navigationThemes, useAppColorScheme } from "../lib/theme";
 import { ToastHost } from "../components/ui/Toast";
+import { SocialSessionProvider } from "../lib/social-session";
 
 // Only Quick view has a document; the phone's type check has no DOM types.
 declare const document: {
@@ -81,19 +83,26 @@ export default function RootLayout() {
           <LovablePreviewSafeArea>
             <LovableSimulatorGuard>
               <ThemeProvider value={navigationThemes[scheme]}>
-                <LovablePreviewTextSelection />
-                <ReduceMotionSync />
-                <OSBridge />
-                <StatusBar style="auto" />
-                <ExpandHost>
-                  <Stack
-                    screenOptions={{
-                      headerShown: false,
-                      ...platformStackOptions,
-                    }}
-                  />
-                </ExpandHost>
-                <ToastHost />
+                <SocialSessionProvider>
+                  <LovableApiGate>
+                    <LovablePreviewTextSelection />
+                    <ReduceMotionSync />
+                    <OSBridge />
+                    <StatusBar style="auto" />
+                    <ExpandHost>
+                      <Stack
+                        screenOptions={{
+                          headerShown: false,
+                          ...platformStackOptions,
+                        }}
+                      >
+                        <Stack.Screen name="(tabs)" />
+                        <Stack.Screen name="create" options={{ presentation: "formSheet", sheetAllowedDetents: "fitToContents", sheetGrabberVisible: true }} />
+                        <Stack.Screen name="sign-in" options={{ presentation: "formSheet", sheetAllowedDetents: [0.72, 0.96], sheetGrabberVisible: true }} />
+                      </Stack>
+                    </ExpandHost>
+                    <ToastHost />
+                </SocialSessionProvider>
               </ThemeProvider>
             </LovableSimulatorGuard>
           </LovablePreviewSafeArea>

@@ -55,6 +55,8 @@ export function FloatingTabBar({
     };
     return o.href !== null && o.tabBarItemStyle?.display !== "none";
   });
+  const actionRouteName = action?.href.replace(/^\//, "");
+  const visibleRoutes = actionRouteName ? routes.filter((route) => route.name !== actionRouteName) : routes;
   return (
     <>
       {/* The scroll edge under the bar: content fades into the ground, so a row never reads through the capsule. */}
@@ -104,7 +106,7 @@ export function FloatingTabBar({
               },
             ]}
           >
-            {routes.map((route) => {
+            {visibleRoutes.map((route) => {
               const { options } = descriptors[route.key];
               const focused = state.routes[state.index]?.key === route.key;
               const tint = focused

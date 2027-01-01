@@ -1,6 +1,7 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useSession, signOut } from "@/lib/supabase-auth";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type PropsWithChildren } from "react";
+import { AppState } from "react-native";
 
 import { searchProfiles, updateMyProfile, type SearchProfilesOutput } from "./api.gen";
 import { syncPendingActions } from "./social-cache";
@@ -77,7 +78,6 @@ export function SocialSessionProvider({ children }: PropsWithChildren) {
   }, [connected, session?.user.id]);
 
   useEffect(() => {
-    const { AppState } = require("react-native") as typeof import("react-native");
     const listener = AppState.addEventListener("change", (state) => {
       if (state === "active" && session?.user.id) void syncPendingActions(session.user.id);
     });
